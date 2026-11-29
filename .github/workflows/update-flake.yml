@@ -6,9 +6,10 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
+# The default token must not push. Commits and the fast-forward are made
+# with UPDATE_PR_TOKEN, which belongs to 3ayonara.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: update-flake
@@ -20,11 +21,23 @@ jobs:
     timeout-minutes: 30
 
     steps:
+      - name: Require automation token
+        env:
+          UPDATE_PR_TOKEN: ${{ secrets.UPDATE_PR_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z ${UPDATE_PR_TOKEN} ]]; then
+            echo "::error::UPDATE_PR_TOKEN is not configured" >&2
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
+          token: ${{ secrets.UPDATE_PR_TOKEN }}
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
@@ -37,7 +50,7 @@ jobs:
 
       - name: Update font versions from GitHub releases
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.UPDATE_PR_TOKEN }}
         run: .github/scripts/update-font-versions.sh
 
       - name: Refresh release asset hashes
@@ -49,14 +62,27 @@ jobs:
       - name: Build all fonts
         run: nix build .#default --no-link
 
-      - name: Generate pull request body
-        run: .github/scripts/generate-pr-body.sh "$RUNNER_TEMP/pr-body.md"
+      - name: Generate pull request text
+        id: prtext
+        shell: bash
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          .github/scripts/generate-pr-body.sh "$RUNNER_TEMP/pr-body.md" "$RUNNER_TEMP/pr-title.txt"
+          title=$(tr -d '\n' <"$RUNNER_TEMP/pr-title.txt")
+          if [[ -z $title ]]; then
+            echo "::error::Pull request title is empty" >&2
+            exit 1
+          fi
+          echo "title=${title}" >>"$GITHUB_OUTPUT"
 
       - name: Create or update pull request
         id: cpr
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.UPDATE_PR_TOKEN }}
           base: main
           branch: bot/update-flake-lock
           delete-branch: true
@@ -64,19 +90,94 @@ jobs:
             flake.lock
             nix
             README.md
-          author: "Aaron's Bot <155336205+3ayonara@users.noreply.github.com>"
-          committer: "Aaron's Bot <155336205+3ayonara@users.noreply.github.com>"
+          author: "Aaron's Agent <155336205+3ayonara@users.noreply.github.com>"
+          committer: "Aaron's Agent <155336205+3ayonara@users.noreply.github.com>"
           commit-message: |
-            chore: update flake.lock and font sources
+            ${{ steps.prtext.outputs.title }}
 
             Co-authored-by: Aaron <85681241+27Aaron@users.noreply.github.com>
-          title: "chore: update flake.lock and font sources"
+          title: ${{ steps.prtext.outputs.title }}
           body-path: ${{ runner.temp }}/pr-body.md
 
-      - name: Enable auto-merge
+      # Fast-forward main to the branch commit. A squash or merge commit would
+      # be rewritten by whoever merges, instead of keeping this author.
+      - name: Fast-forward lock and font updates
         if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
-        uses: peter-evans/enable-pull-request-automerge@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          pull-request-number: ${{ steps.cpr.outputs.pull-request-number }}
-          merge-method: merge
+        env:
+          GH_TOKEN: ${{ secrets.UPDATE_PR_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+          AUTHOR_NAME: "Aaron's Agent"
+          AUTHOR_EMAIL: "155336205+3ayonara@users.noreply.github.com"
+          COAUTHOR: "Co-authored-by: Aaron <85681241+27Aaron@users.noreply.github.com>"
+        shell: bash
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          pull_request=$(gh pr view "$PR_NUMBER" --json headRefName,headRefOid,headRepository,state)
+          state=$(jq --exit-status --raw-output '.state' <<<"$pull_request")
+          head_ref=$(jq --exit-status --raw-output '.headRefName' <<<"$pull_request")
+          head_sha=$(jq --exit-status --raw-output '.headRefOid' <<<"$pull_request")
+          head_repository=$(jq --exit-status --raw-output '.headRepository.nameWithOwner' <<<"$pull_request")
+
+          if [[ $state != "OPEN" ]]; then
+            echo "Pull request #${PR_NUMBER} is ${state}; nothing to merge"
+            exit 0
+          fi
+          if [[ $head_repository != "$GH_REPO" || $head_ref != "bot/update-flake-lock" ]]; then
+            echo "::error::Refusing to merge ${head_repository}:${head_ref}" >&2
+            exit 1
+          fi
+
+          git cat-file -e "${head_sha}^{commit}"
+          author_name=$(git log -1 --format='%an' "$head_sha")
+          author_email=$(git log -1 --format='%ae' "$head_sha")
+          committer_name=$(git log -1 --format='%cn' "$head_sha")
+          committer_email=$(git log -1 --format='%ce' "$head_sha")
+          if [[ $author_name != "$AUTHOR_NAME" || $author_email != "$AUTHOR_EMAIL" || $committer_name != "$AUTHOR_NAME" || $committer_email != "$AUTHOR_EMAIL" ]]; then
+            echo "::error::Refusing to publish a commit that is not from ${AUTHOR_NAME}" >&2
+            exit 1
+          fi
+
+          mapfile -t trailers < <(git log -1 --format='%B' "$head_sha" | grep '^Co-authored-by:' || true)
+          if [[ ${#trailers[@]} -ne 1 || ${trailers[0]} != "$COAUTHOR" ]]; then
+            echo "::error::Commit must list exactly one co-author" >&2
+            exit 1
+          fi
+
+          gh api --paginate "repos/${GH_REPO}/pulls/${PR_NUMBER}/files" --jq '.[].filename' >"$RUNNER_TEMP/pr-files"
+          if [[ ! -s $RUNNER_TEMP/pr-files ]]; then
+            echo "::error::Pull request #${PR_NUMBER} has no files" >&2
+            exit 1
+          fi
+          while IFS= read -r changed_file; do
+            if [[ $changed_file != "flake.lock" && $changed_file != "README.md" && ! $changed_file =~ ^nix/[^/]+\.nix$ ]]; then
+              echo "::error::Refusing to merge unexpected path: ${changed_file}" >&2
+              exit 1
+            fi
+          done <"$RUNNER_TEMP/pr-files"
+
+          compare_status=$(gh api "repos/${GH_REPO}/compare/main...${head_sha}" --jq .status)
+          if [[ $compare_status != "ahead" ]]; then
+            echo "::error::Pull request #${PR_NUMBER} is not a fast-forward (${compare_status})" >&2
+            exit 1
+          fi
+
+          gh api --method PATCH "repos/${GH_REPO}/git/refs/heads/main" -f sha="$head_sha" >/dev/null
+
+          # Deleting the head branch before GitHub notices the fast-forward
+          # closes the pull request without marking it merged.
+          for _ in 1 2 3 4 5 6 7 8 9 10; do
+            state=$(gh pr view "$PR_NUMBER" --json state --jq .state)
+            if [[ $state == "MERGED" ]]; then
+              break
+            fi
+            sleep 2
+          done
+          if [[ $state != "MERGED" ]]; then
+            echo "::error::Main moved, but pull request #${PR_NUMBER} is still ${state}" >&2
+            exit 1
+          fi
+          gh api --method DELETE "repos/${GH_REPO}/git/refs/heads/${head_ref}" >/dev/null
