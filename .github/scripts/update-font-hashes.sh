@@ -23,45 +23,75 @@ command -v jq >/dev/null || {
 
 system=${FONT_SYSTEM:-x86_64-linux}
 
+# A package with one src reports that URL. A package that publishes several
+# release assets lists them in passthru.updateUrls, in the same order as the
+# hash lines in its source file.
 metadata=$(nix eval --json "path:${root}#packages.${system}" --apply '
-  ps: builtins.mapAttrs (n: v: { url = v.src.url or null; }) (removeAttrs ps [ "default" ])
+  ps: builtins.mapAttrs (n: v: {
+    urls =
+      if v ? updateUrls then
+        v.updateUrls
+      else if (v.src.url or null) == null then
+        [ ]
+      else
+        [ v.src.url ];
+  }) (removeAttrs ps [ "default" ])
 ')
 
 changed=0
 
 for file in nix/*.nix; do
   label=$(basename "${file}" .nix)
-  url=$(jq -r --arg n "${label}" '.[$n].url // empty' <<<"${metadata}")
+  mapfile -t urls < <(jq -r --arg n "${label}" '.[$n].urls // [] | .[]' <<<"${metadata}")
 
-  if [[ -z ${url} ]]; then
+  if ((${#urls[@]} == 0)); then
     echo "skip ${file}: no fetchurl URL"
     continue
   fi
 
-  old_hash=$(sed -n 's/^[[:space:]]*hash = "\([^"]*\)";.*/\1/p' "${file}" | head -n 1)
+  mapfile -t old_hashes < <(sed -n 's/^[[:space:]]*hash = "\([^"]*\)";.*/\1/p' "${file}")
 
-  if [[ -z ${old_hash} ]]; then
+  if ((${#old_hashes[@]} == 0)); then
     echo "skip ${file}: no hash"
     continue
   fi
 
-  echo "checking ${file}"
-  echo "  url: ${url}"
-
-  new_hash=$(
-    nix store prefetch-file --json --hash-type sha256 "$url" |
-      jq -er '.hash'
-  )
-
-  if [[ ${new_hash} == "${old_hash}" ]]; then
-    echo "  hash unchanged: ${new_hash}"
-    continue
+  # Packages that do not opt in still have a single tracked URL. Only its
+  # first hash is refreshed, so an extra pinned file is left alone.
+  if ((${#urls[@]} == 1)); then
+    old_hashes=("${old_hashes[0]}")
+  elif ((${#old_hashes[@]} != ${#urls[@]})); then
+    echo "error: ${file} has ${#old_hashes[@]} hashes for ${#urls[@]} update URLs" >&2
+    exit 1
   fi
 
-  echo "  updating hash: ${old_hash} -> ${new_hash}"
-  OLD_HASH=${old_hash} NEW_HASH=${new_hash} \
-    perl -0pi -e 's/\Q$ENV{OLD_HASH}\E/$ENV{NEW_HASH}/g' "${file}"
-  changed=1
+  echo "checking ${file}"
+  for index in "${!urls[@]}"; do
+    url=${urls[index]}
+    old_hash=${old_hashes[index]}
+    echo "  url: ${url}"
+
+    new_hash=$(
+      nix store prefetch-file --json --hash-type sha256 "$url" |
+        jq -er '.hash'
+    )
+
+    if [[ ${new_hash} == "${old_hash}" ]]; then
+      echo "  hash unchanged: ${new_hash}"
+      continue
+    fi
+
+    echo "  updating hash: ${old_hash} -> ${new_hash}"
+    INDEX=${index} NEW_HASH=${new_hash} \
+      perl -0pi -e '
+        my $n = $ENV{INDEX};
+        my $i = 0;
+        s{^([ \t]*hash = ")([^"]*)(";)}{
+          $i++ == $n ? $1 . $ENV{NEW_HASH} . $3 : $&
+        }mge;
+      ' "${file}"
+    changed=1
+  done
 done
 
 if ((changed == 0)); then

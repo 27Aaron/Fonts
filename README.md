@@ -19,6 +19,37 @@ My everyday fonts, packaged as a Nix flake.
 
 </details>
 <details>
+<summary><strong>kose-font</strong> — Xiaolai (小赖字体)</summary>
+
+- **Version**: 3.126
+- **Styles**: Regular — in both proportional and Mono
+- **Format**: TrueType (`.ttf`)
+- **Licence**: OFL-1.1
+- **Homepage**: https://github.com/lxgw/kose-font
+- **Nix**: [`nix/kose-font.nix`](nix/kose-font.nix)
+
+Proportional family:
+
+| Family | Language | Weight | Style |
+| --- | --- | --- | --- |
+| `Xiaolai` | en | 80 | Regular |
+| `小赖字体` | zh-CN | 80 | Regular |
+| `小賴字體` | zh-TW | 80 | Regular |
+| `シャオライ` | ja | 80 | Regular |
+
+Mono family:
+
+| Family | Language | Weight | Style |
+| --- | --- | --- | --- |
+| `Xiaolai Mono` | en | 80 | Regular |
+| `小赖字体等宽` | zh-CN | 80 | Regular |
+| `小賴字體等寬` | zh-TW | 80 | Regular |
+| `シャオライ等幅` | ja | 80 | Regular |
+
+There is no other weight. Upstream froze the Japanese cut, still named Kose, in the repository and does not publish it in the release, so it is not packaged.
+
+</details>
+<details>
 <summary><strong>lxgw-wenkai</strong> — LXGW WenKai (霞鹜文楷)</summary>
 
 - **Version**: 1.530
