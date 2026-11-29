@@ -3,6 +3,24 @@
 My everyday fonts, packaged as a Nix flake.
 
 <details>
+<summary><strong>black-sugar-plum-candy</strong> — Black Sugar Plum Candy (黑糖话梅)</summary>
+
+- **Version**: 1.000
+- **Styles**: Bold
+- **Format**: TrueType (`.ttf`)
+- **Licence**: OFL-1.1
+- **Homepage**: https://github.com/lxgw/BlackSugarPlumCandy
+- **Nix**: [`nix/black-sugar-plum-candy.nix`](nix/black-sugar-plum-candy.nix)
+
+| Family | Language | Weight | Style |
+| --- | --- | --- | --- |
+| `Black Sugar Plum Candy` | en | 200 | Bold |
+| `黑糖话梅` | zh-CN | 200 | Bold |
+
+Only this one cut is published. The name table version is 1.000, dated 2026-06-29, and the file is pinned to commit `b1623f84` because the repository has no release tags. The Chinese subfamily string says Regular, but the weight is Bold. The glyphs mostly follow Japanese forms, and the OpenType features were stripped.
+
+</details>
+<details>
 <summary><strong>dank-mono</strong> — Dank Mono</summary>
 
 - **Version**: 1.000
