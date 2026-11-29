@@ -19,6 +19,36 @@ My everyday fonts, packaged as a Nix flake.
 
 </details>
 <details>
+<summary><strong>harmonyos-sans</strong> — HarmonyOS Sans (鸿蒙字体)</summary>
+
+- **Version**: 1.0.0
+- **Styles**: Thin, Light, Regular, Medium, Bold, Black — Latin and Condensed also have italics
+- **Format**: TrueType (`.ttf`)
+- **Licence**: unfree — Huawei's HarmonyOS Sans agreement. Unmodified copies may be bundled with software, not sold or redistributed on their own, and the font files may not be modified. The GPL file in the mirror repository is not the font licence.
+- **Homepage**: https://github.com/huawei-fonts/HarmonyOS-Sans
+- **Nix**: [`nix/harmonyos-sans.nix`](nix/harmonyos-sans.nix)
+
+The mirror has no release tags. This packages the 2021-06-02 files pinned to commit `33ab3b81`, so the daily updater leaves it alone. The licence text is installed under `share/licenses/harmonyos-sans/`.
+
+| Family | Language | Weight | Style |
+| --- | --- | --- | --- |
+| `HarmonyOS Sans` | en | 45 | Thin |
+| `HarmonyOS Sans` | en | 50 | Light |
+| `HarmonyOS Sans` | en | 80 | Regular |
+| `HarmonyOS Sans` | en | 80 | Italic |
+| `HarmonyOS Sans` | en | 100 | Medium |
+| `HarmonyOS Sans` | en | 200 | Bold |
+| `HarmonyOS Sans` | en | 210 | Black |
+| `HarmonyOS Sans SC` | en / zh-CN | 80 | Regular |
+| `HarmonyOS Sans TC` | en / zh-TW | 80 | Regular |
+| `HarmonyOS Sans Condensed` | en | 80 | Regular |
+| `HarmonyOS Sans Naskh Arabic` | en | 80 | Regular |
+| `HarmonyOS Sans Naskh Arabic UI` | en | 80 | Regular |
+
+SC, TC, Condensed, and both Arabic families repeat the same six weights. Condensed also has italics. Thin is usWeightClass 250, which lands between ExtraLight and Light. Older software sees the non-Regular cuts as separate families, such as `HarmonyOS Sans Thin`.
+
+</details>
+<details>
 <summary><strong>kose-font</strong> — Xiaolai (小赖字体)</summary>
 
 - **Version**: 3.126
