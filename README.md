@@ -203,3 +203,25 @@ Regional families: `PingFang SC` (苹方-简), `PingFang TC` (苹方-繁), `Ping
 | `Zpix` | en | 100 | Regular |
 
 </details>
+<details>
+<summary><strong>yozai-font</strong> — Yozai (悠哉字体)</summary>
+
+- **Version**: 0.868
+- **Styles**: Light, Regular, Medium
+- **Format**: TrueType (`.ttf`)
+- **Licence**: OFL-1.1
+- **Homepage**: https://github.com/lxgw/yozai-font
+- **Nix**: [`nix/yozai-font.nix`](nix/yozai-font.nix)
+
+| Family | Language | Weight | Style |
+| --- | --- | --- | --- |
+| `Yozai` | en | 50 | Light |
+| `悠哉字体` | zh-CN | 50 | Light |
+| `Yozai` | en | 80 | Regular |
+| `悠哉字体` | zh-CN | 80 | Regular |
+| `Yozai` | en | 100 | Medium |
+| `悠哉字体` | zh-CN | 100 | Medium |
+
+There is no Bold weight. Upstream removed it in 0.860, so Medium is the heaviest cut. Older software that ignores the typographic family sees `Yozai Light` and `Yozai Medium` as separate families.
+
+</details>
