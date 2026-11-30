@@ -244,6 +244,31 @@ Same source and the same two cuts as `ndot-55`, packaged the same way. The diffe
 
 </details>
 <details>
+<summary><strong>obel-mono</strong> — Obel Mono</summary>
+
+- **Version**: 1.004
+- **Styles**: Thin, ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold, Black — with italics, and a Masked cut of the same
+- **Format**: TrueType (`.ttf`)
+- **Licence**: OFL-1.1
+- **Homepage**: https://typographic.systems/obel-mono
+- **Nix**: [`nix/obel-mono.nix`](nix/obel-mono.nix)
+
+| Family | Language | Weight | Style |
+| --- | --- | --- | --- |
+| `Obel Mono` | en | 0 | Thin |
+| `Obel Mono` | en | 40 | ExtraLight |
+| `Obel Mono` | en | 50 | Light |
+| `Obel Mono` | en | 80 | Regular |
+| `Obel Mono` | en | 100 | Medium |
+| `Obel Mono` | en | 180 | SemiBold |
+| `Obel Mono` | en | 200 | Bold |
+| `Obel Mono` | en | 205 | ExtraBold |
+| `Obel Mono` | en | 210 | Black |
+
+Each weight also has an italic. `Obel Mono Masked` repeats the same weights: it draws a secret-looking value as mask dots, but copying the text still yields the real characters. The download is not a GitHub release, so the daily updater leaves this package alone. The variable font, the OTF files, and the WOFF2 files are the same faces again and are not installed.
+
+</details>
+<details>
 <summary><strong>pingfang</strong> — PingFang (苹方)</summary>
 
 - **Version**: 21.0d1e1
