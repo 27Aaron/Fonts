@@ -23,6 +23,22 @@ command -v jq >/dev/null || {
 
 system=${FONT_SYSTEM:-x86_64-linux}
 
+# fetchurl rejects a store name that contains a space. prefetch-file derives
+# that name from the URL, so "HarmonyOS Sans.zip" aborts the whole run.
+# The hash is of the file contents; the store name does not change it.
+store_name_for_url() {
+  local url=$1 base
+  base=${url%%\?*}
+  base=${base%/}
+  base=${base##*/}
+  base=$(printf '%b' "${base//%/\\x}")
+  base=$(printf '%s' "$base" | tr -c 'A-Za-z0-9+._?=-' '_')
+  if [[ -z ${base} || ${base} == _ ]]; then
+    base=download
+  fi
+  printf '%s\n' "${base}"
+}
+
 # A package with one src reports that URL. A package that publishes several
 # release assets lists them in passthru.updateUrls, in the same order as the
 # hash lines in its source file.
@@ -72,7 +88,9 @@ for file in pkgs/*.nix; do
     echo "  url: ${url}"
 
     new_hash=$(
-      nix store prefetch-file --json --hash-type sha256 "$url" |
+      nix store prefetch-file --json --hash-type sha256 \
+        --name "$(store_name_for_url "$url")" \
+        "$url" |
         jq -er '.hash'
     )
 
