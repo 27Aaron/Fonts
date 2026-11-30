@@ -40,7 +40,7 @@ metadata=$(nix eval --json "path:${root}#packages.${system}" --apply '
 
 changed=0
 
-for file in nix/*.nix; do
+for file in pkgs/*.nix; do
   label=$(basename "${file}" .nix)
   mapfile -t urls < <(jq -r --arg n "${label}" '.[$n].urls // [] | .[]' <<<"${metadata}")
 

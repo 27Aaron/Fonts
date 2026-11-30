@@ -51,7 +51,7 @@ fi
 
 # Font packages: version changes are the interesting ones. If only the asset
 # was replaced under the same version, report the hash refresh instead.
-for file in nix/*.nix; do
+for file in pkgs/*.nix; do
   [[ -e ${file} ]] || continue
   label=$(basename "${file}" .nix)
 
@@ -107,8 +107,8 @@ mkdir -p "$(dirname "${body_file}")" "$(dirname "${title_file}")"
 This PR refreshes:
 
 - `flake.lock` via `nix flake update`
-- versions and URLs for GitHub-release-backed packages in `nix/*.nix`
-- fixed-output hashes for release assets in `nix/*.nix`
+- versions and URLs for GitHub-release-backed packages in `pkgs/*.nix`
+- fixed-output hashes for release assets in `pkgs/*.nix`
 - the `**Version**` lines in `README.md`
 
 ### Changes

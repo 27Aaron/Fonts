@@ -105,7 +105,7 @@ select_asset_url() {
 updated=0
 skipped=0
 
-for file in nix/*.nix; do
+for file in pkgs/*.nix; do
   label=$(basename "${file}" .nix)
   version=$(jq -r --arg n "${label}" '.[$n].version // empty' <<<"${metadata}")
   url=$(jq -r --arg n "${label}" '.[$n].url // empty' <<<"${metadata}")
