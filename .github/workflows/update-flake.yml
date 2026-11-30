@@ -180,4 +180,12 @@ jobs:
             echo "::error::Main moved, but pull request #${PR_NUMBER} is still ${state}" >&2
             exit 1
           fi
-          gh api --method DELETE "repos/${GH_REPO}/git/refs/heads/${head_ref}" >/dev/null
+          # delete_branch_on_merge may already have removed the head branch.
+          if ! gh api --method DELETE "repos/${GH_REPO}/git/refs/heads/${head_ref}" >/dev/null 2>"$RUNNER_TEMP/delete-branch.err"; then
+            if gh api "repos/${GH_REPO}/git/ref/heads/${head_ref}" >/dev/null 2>&1; then
+              cat "$RUNNER_TEMP/delete-branch.err" >&2
+              echo "::error::Failed to delete ${head_ref}" >&2
+              exit 1
+            fi
+            echo "Branch ${head_ref} is already gone"
+          fi
