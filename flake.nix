@@ -28,7 +28,7 @@
         let
           packages = discoverPackages {
             inherit pkgs;
-            dir = ./nix;
+            dir = ./pkgs;
           };
         in
         packages

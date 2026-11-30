@@ -10,7 +10,7 @@ My everyday fonts, packaged as a Nix flake.
 - **Format**: TrueType (`.ttf`)
 - **Licence**: OFL-1.1
 - **Homepage**: https://github.com/lxgw/BlackSugarPlumCandy
-- **Nix**: [`nix/black-sugar-plum-candy.nix`](nix/black-sugar-plum-candy.nix)
+- **Nix**: [`pkgs/black-sugar-plum-candy.nix`](pkgs/black-sugar-plum-candy.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Only this one cut is published. The name table version is 1.000, dated 2026-06-2
 - **Styles**: Bold, Italic, Regular
 - **Format**: OpenType (`.otf`)
 - **Licence**: unfree
-- **Nix**: [`nix/dank-mono.nix`](nix/dank-mono.nix)
+- **Nix**: [`pkgs/dank-mono.nix`](pkgs/dank-mono.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Only this one cut is published. The name table version is 1.000, dated 2026-06-2
 - **Format**: TrueType (`.ttf`)
 - **Licence**: unfree — Huawei's HarmonyOS Sans agreement. Unmodified copies may be bundled with software, not sold or redistributed on their own, and the font files may not be modified. The GPL file in the mirror repository is not the font licence.
 - **Homepage**: https://github.com/huawei-fonts/HarmonyOS-Sans
-- **Nix**: [`nix/harmonyos-sans.nix`](nix/harmonyos-sans.nix)
+- **Nix**: [`pkgs/harmonyos-sans.nix`](pkgs/harmonyos-sans.nix)
 
 The mirror has no release tags. This packages the 2021-06-02 files pinned to commit `33ab3b81`, so the daily updater leaves it alone. The licence text is installed under `share/licenses/harmonyos-sans/`.
 
@@ -74,7 +74,7 @@ SC, TC, Condensed, and both Arabic families repeat the same six weights. Condens
 - **Format**: TrueType (`.ttf`)
 - **Licence**: OFL-1.1
 - **Homepage**: https://github.com/HelixDB/helix-mono
-- **Nix**: [`nix/helix-mono.nix`](nix/helix-mono.nix)
+- **Nix**: [`pkgs/helix-mono.nix`](pkgs/helix-mono.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ It is JetBrains Mono NL 2.304 with HelixDB's own glyph edits. The release also c
 - **Format**: TrueType (`.ttf`)
 - **Licence**: OFL-1.1
 - **Homepage**: https://github.com/lxgw/kose-font
-- **Nix**: [`nix/kose-font.nix`](nix/kose-font.nix)
+- **Nix**: [`pkgs/kose-font.nix`](pkgs/kose-font.nix)
 
 Proportional family:
 
@@ -133,7 +133,7 @@ There is no other weight. Upstream froze the Japanese cut, still named Kose, in 
 - **Format**: TrueType (`.ttf`)
 - **Licence**: OFL-1.1
 - **Homepage**: https://github.com/lxgw/LxgwWenKai
-- **Nix**: [`nix/lxgw-wenkai.nix`](nix/lxgw-wenkai.nix)
+- **Nix**: [`pkgs/lxgw-wenkai.nix`](pkgs/lxgw-wenkai.nix)
 
 Proportional family:
 
@@ -162,7 +162,7 @@ There is no Bold weight; a bold request falls back to Medium.
 - **Format**: TrueType (`.ttf`)
 - **Licence**: OFL-1.1
 - **Homepage**: https://github.com/lxgw/LxgwWenKaiTC
-- **Nix**: [`nix/lxgw-wenkai-tc.nix`](nix/lxgw-wenkai-tc.nix)
+- **Nix**: [`pkgs/lxgw-wenkai-tc.nix`](pkgs/lxgw-wenkai-tc.nix)
 
 Proportional family:
 
@@ -191,7 +191,7 @@ There is no Bold weight; a bold request falls back to Medium.
 - **Format**: TrueType (`.ttf`)
 - **Licence**: unfree
 - **Homepage**: https://www.monolisa.dev
-- **Nix**: [`nix/monolisa.nix`](nix/monolisa.nix)
+- **Nix**: [`pkgs/monolisa.nix`](pkgs/monolisa.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -215,7 +215,7 @@ There is no Bold weight; a bold request falls back to Medium.
 - **Format**: OpenType (`.otf`), two files
 - **Licence**: unfree — Nothing brand material only; the name table forbids sharing and modification
 - **Homepage**: https://github.com/xeji01/nothingfont
-- **Nix**: [`nix/ndot-55.nix`](nix/ndot-55.nix)
+- **Nix**: [`pkgs/ndot-55.nix`](pkgs/ndot-55.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -233,7 +233,7 @@ Upstream publishes no tags or releases, so the package pins the commit that last
 - **Format**: OpenType (`.otf`), two files
 - **Licence**: unfree — Nothing brand material only; the name table forbids sharing and modification
 - **Homepage**: https://github.com/xeji01/nothingfont
-- **Nix**: [`nix/ndot-57.nix`](nix/ndot-57.nix)
+- **Nix**: [`pkgs/ndot-57.nix`](pkgs/ndot-57.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -251,7 +251,7 @@ Same source and the same two cuts as `ndot-55`, packaged the same way. The diffe
 - **Format**: TrueType (`.ttf`)
 - **Licence**: OFL-1.1
 - **Homepage**: https://typographic.systems/obel-mono
-- **Nix**: [`nix/obel-mono.nix`](nix/obel-mono.nix)
+- **Nix**: [`pkgs/obel-mono.nix`](pkgs/obel-mono.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ Each weight also has an italic. `Obel Mono Masked` repeats the same weights: it 
 - **Styles**: Ultralight, Thin, Light, Regular, Medium, Semibold
 - **Format**: TrueType Collection (`.ttc`), 24 faces in one file — four regional families in six weights
 - **Licence**: unfree
-- **Nix**: [`nix/pingfang.nix`](nix/pingfang.nix)
+- **Nix**: [`pkgs/pingfang.nix`](pkgs/pingfang.nix)
 
 Regional families: `PingFang SC` (苹方-简), `PingFang TC` (苹方-繁), `PingFang HK` (苹方-港), `PingFang MO` (苹方-澳).
 
@@ -297,7 +297,7 @@ Regional families: `PingFang SC` (苹方-简), `PingFang TC` (苹方-繁), `Ping
 - **Format**: TrueType (`.ttf`)
 - **Licence**: unfree — free for personal and educational use; commercial use requires a paid licence
 - **Homepage**: https://github.com/SolidZORO/zpix-pixel-font
-- **Nix**: [`nix/zpix.nix`](nix/zpix.nix)
+- **Nix**: [`pkgs/zpix.nix`](pkgs/zpix.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
@@ -312,7 +312,7 @@ Regional families: `PingFang SC` (苹方-简), `PingFang TC` (苹方-繁), `Ping
 - **Format**: TrueType (`.ttf`)
 - **Licence**: OFL-1.1
 - **Homepage**: https://github.com/lxgw/yozai-font
-- **Nix**: [`nix/yozai-font.nix`](nix/yozai-font.nix)
+- **Nix**: [`pkgs/yozai-font.nix`](pkgs/yozai-font.nix)
 
 | Family | Language | Weight | Style |
 | --- | --- | --- | --- |
