@@ -67,6 +67,34 @@ SC, TC, Condensed, and both Arabic families repeat the same six weights. Condens
 
 </details>
 <details>
+<summary><strong>helix-mono</strong> — Helix Mono</summary>
+
+- **Version**: 1.0
+- **Styles**: ExtraLight, Light, Regular, Medium, SemiBold, Bold — with italics
+- **Format**: TrueType (`.ttf`)
+- **Licence**: OFL-1.1
+- **Homepage**: https://github.com/HelixDB/helix-mono
+- **Nix**: [`nix/helix-mono.nix`](nix/helix-mono.nix)
+
+| Family | Language | Weight | Style |
+| --- | --- | --- | --- |
+| `Helix Mono` | en | 40 | ExtraLight |
+| `Helix Mono` | en | 40 | ExtraLight Italic |
+| `Helix Mono` | en | 50 | Light |
+| `Helix Mono` | en | 50 | Light Italic |
+| `Helix Mono` | en | 80 | Regular |
+| `Helix Mono` | en | 80 | Italic |
+| `Helix Mono` | en | 100 | Medium |
+| `Helix Mono` | en | 100 | Medium Italic |
+| `Helix Mono` | en | 180 | SemiBold |
+| `Helix Mono` | en | 180 | SemiBold Italic |
+| `Helix Mono` | en | 200 | Bold |
+| `Helix Mono` | en | 200 | Bold Italic |
+
+It is JetBrains Mono NL 2.304 with HelixDB's own glyph edits. The release also contains WOFF2 files; those are for the web and are not installed. Older software sees the non-Regular cuts as separate families, such as `Helix Mono ExtraLight`.
+
+</details>
+<details>
 <summary><strong>kose-font</strong> — Xiaolai (小赖字体)</summary>
 
 - **Version**: 3.126
